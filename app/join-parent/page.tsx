@@ -15,7 +15,7 @@ export default function JoinParentPage() {
       <PageHero
         eyebrow="Join as Parent"
         title="Find the right tutor for your child"
-        description="Fill in your details and requirements below. Our team will contact you shortly to match you with a suitable, verified tutor."
+        description="Fill in your details and requirements, then send them directly to WhatsApp. Our team will help match you with a suitable, verified tutor."
         breadcrumbItems={[{ label: 'Join as Parent' }]}
       />
       <section className="bg-secondary/40 py-16 lg:py-20">

@@ -2,11 +2,10 @@
 
 import { useState, type FormEvent } from 'react'
 import Link from 'next/link'
-import { CheckCircle2, MessageCircle, Send } from 'lucide-react'
+import { CheckCircle2, Send } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
-const WHATSAPP_NUMBER = '916302267422'
-const WHATSAPP_API_URL = 'https://wa.me/' // Using standard WhatsApp Web URL
+const WHATSAPP_NUMBER = '916304079622'
 
 const fieldClass =
   'w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground shadow-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand/20'
@@ -38,7 +37,6 @@ function Field({
 const FIELD_LABELS: Record<string, string> = {
   fullName: 'Full Name',
   mobile: 'Mobile Number',
-  email: 'Email',
   gender: 'Gender',
   qualification: 'Qualification',
   experience: 'Experience',
@@ -60,16 +58,20 @@ export function JoinTutorForm() {
       const form = e.currentTarget
       const data = new FormData(form)
 
-      const lines = ['*New Tutor Registration*', '']
+      const lines = [
+        'Hello Narendar Home Tuitions,',
+        '',
+        'I am interested in joining as a tutor.',
+        '',
+        'Tutor Details:',
+      ]
       for (const key of Object.keys(FIELD_LABELS)) {
-        const value = (data.get(key) as string | null)?.trim()
-        if (value) {
-          lines.push(`*${FIELD_LABELS[key]}:* ${value}`)
-        }
+        const value = String(data.get(key) ?? '').trim()
+        lines.push(`${FIELD_LABELS[key]}: ${value || 'Not provided'}`)
       }
+      lines.push('', 'Thank you.')
 
-      const message = encodeURIComponent(lines.join('\n'))
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?${new URLSearchParams({ text: lines.join('\n') }).toString()}`
       window.open(url, '_blank', 'noopener,noreferrer')
 
       setSubmitted(true)
@@ -91,43 +93,9 @@ export function JoinTutorForm() {
           Your details have opened in WhatsApp. Please press send there to complete your registration, and our team
           will contact you if you are shortlisted.
         </p>
-        <div className="mt-2 w-full max-w-md rounded-2xl border border-border bg-secondary/50 p-5 text-center">
-          <p className="text-sm font-medium text-brand">Follow Narendar Home Tuitions on WhatsApp</p>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Connect with us and get the latest tuition updates and openings.
-          </p>
-          <div className="mt-3 flex flex-col gap-2">
-            <Button
-              render={
-                <a
-                  href="https://chat.whatsapp.com/J4u4XuzhrlD9ZqP1AeCd9h"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              }
-              className="h-11 w-full gap-2 rounded-full bg-brand px-6 text-sm font-semibold text-brand-foreground hover:bg-brand/90"
-            >
-              <MessageCircle className="size-4" />
-              Join Community
-            </Button>
-            <Button
-              render={
-                <a
-                  href="https://whatsapp.com/channel/0029VbDBlOP2f3ETA9ECrP2V"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              }
-              variant="outline"
-              className="h-11 w-full gap-2 rounded-full border-brand/25 px-6 text-sm font-semibold text-brand hover:bg-secondary"
-            >
-              <MessageCircle className="size-4" />
-              Follow Channel
-            </Button>
-          </div>
-        </div>
         <Button
           render={<Link href="/" />}
+          nativeButton={false}
           variant="outline"
           className="h-11 rounded-full px-6 text-sm font-semibold"
         >
@@ -140,7 +108,7 @@ export function JoinTutorForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8"
+      className="rounded-3xl border border-border bg-card p-6 pb-28 shadow-sm sm:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Full Name" htmlFor="fullName">
@@ -148,9 +116,6 @@ export function JoinTutorForm() {
         </Field>
         <Field label="Mobile Number" htmlFor="mobile">
           <input id="mobile" name="mobile" type="tel" required placeholder="10-digit mobile number" className={fieldClass} />
-        </Field>
-        <Field label="Email" htmlFor="email">
-          <input id="email" name="email" type="email" required placeholder="you@example.com" className={fieldClass} />
         </Field>
         <Field label="Gender" htmlFor="gender">
           <select id="gender" name="gender" required defaultValue="" className={fieldClass}>
@@ -188,17 +153,12 @@ export function JoinTutorForm() {
         </Field>
       </div>
 
-      <div className="mt-6 flex items-start gap-2 rounded-xl bg-secondary/60 px-4 py-3 text-xs text-muted-foreground">
-        <MessageCircle className="mt-0.5 size-4 shrink-0 text-brand" />
-        <span>On submit, your details open in WhatsApp — just press send to complete your registration. Our team will contact you if shortlisted.</span>
-      </div>
-
       <Button
         type="submit"
         className="mt-6 h-13 w-full gap-2 rounded-full bg-brand text-base font-semibold text-brand-foreground hover:bg-brand/90 sm:w-auto sm:px-10"
       >
         <Send className="size-4" />
-        Submit
+        Submit via WhatsApp
       </Button>
     </form>
   )

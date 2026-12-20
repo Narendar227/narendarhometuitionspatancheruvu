@@ -58,6 +58,7 @@ export function Areas({ isHomepage = true }: { isHomepage?: boolean }) {
           <ScrollReveal delay={200} className="mt-10 flex justify-center">
             <Button
               render={<Link href="/services-zones" />}
+          nativeButton={false}
               className="h-12 gap-2 rounded-full bg-brand px-8 text-base font-semibold text-brand-foreground shadow-lg shadow-brand/20 hover:bg-brand/90"
             >
               Explore More Service Zones

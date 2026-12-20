@@ -2,13 +2,12 @@
 
 import { Reveal } from '@/components/reveal'
 import { Button } from '@/components/ui/button'
-import { LOCATION, PHONE_DISPLAY, PHONE_TEL, WHATSAPP } from '@/lib/site'
-import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react'
+import { LOCATION, PHONE_DISPLAY, WHATSAPP } from '@/lib/site'
+import { CheckCircle2, Clock, MapPin, MessageCircle, Send } from 'lucide-react'
 import { useState } from 'react'
 
 const contactInfo = [
-  { icon: Phone, label: 'Call Us', value: PHONE_DISPLAY, href: PHONE_TEL },
-  { icon: MessageCircle, label: 'WhatsApp', value: 'Message us anytime', href: WHATSAPP },
+  { icon: MessageCircle, label: 'WhatsApp', value: PHONE_DISPLAY, href: WHATSAPP },
   { icon: MapPin, label: 'Location', value: `${LOCATION}, Hyderabad`, href: '#map' },
   { icon: Clock, label: 'Hours', value: 'Mon – Sun, 6 AM – 11 PM' },
 ]
@@ -18,6 +17,24 @@ export function ContactSection() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    const data = new FormData(e.currentTarget)
+    const value = (name: string) => String(data.get(name) ?? '').trim() || 'Not provided'
+    const message = [
+      'Hello Narendar Home Tuitions,',
+      '',
+      'I am interested in home tuition services.',
+      '',
+      `Name: ${value('name')}`,
+      `Mobile Number: ${value('phone')}`,
+      `Class / Grade: ${value('grade')}`,
+      `Board: ${value('board')}`,
+      `Subjects / Message: ${value('message')}`,
+      '',
+      'Thank you.',
+    ].join('\n')
+    const url = new URL(WHATSAPP)
+    url.searchParams.set('text', message)
+    window.open(url.toString(), '_blank', 'noopener,noreferrer')
     setSubmitted(true)
   }
 
@@ -33,8 +50,8 @@ export function ContactSection() {
               Book your parent enquiry today
             </h2>
             <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">
-              Fill in the form and our team will call you back within a few hours to arrange the
-              perfect tutor for your child.
+              Fill in the form and send your enquiry on WhatsApp. Our team will review your
+              requirements and help match you with a suitable tutor.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -74,8 +91,8 @@ export function ContactSection() {
                     Thank you!
                   </h3>
                   <p className="mt-2 max-w-sm text-muted-foreground">
-                    Your request has been received. Our team will call you shortly to schedule your
-                    parent enquiry.
+                    Your details are ready in WhatsApp. Please review the message and press Send to
+                    complete your enquiry.
                   </p>
                   <Button
                     className="mt-6 rounded-full"
@@ -149,13 +166,10 @@ export function ContactSection() {
 
                   <Button type="submit" size="lg" className="mt-2 h-12 gap-2 rounded-full text-base font-semibold">
                     <Send className="size-5" />
-                    Request Free Demo
+                    Send enquiry on WhatsApp
                   </Button>
                   <p className="text-center text-xs text-muted-foreground">
-                    Prefer to talk? Call us at{' '}
-                    <a href={PHONE_TEL} className="font-semibold text-primary hover:underline">
-                      {PHONE_DISPLAY}
-                    </a>
+                    Your enquiry will be sent through WhatsApp.
                   </p>
                 </form>
               )}

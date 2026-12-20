@@ -39,10 +39,10 @@ export function SiteHeader() {
         <Link href="/" className="flex shrink-0 items-center gap-3">
           <span className="flex size-11 items-center justify-center overflow-hidden rounded-xl bg-card shadow-sm ring-1 ring-border md:size-12">
             <Image
-              src="/gopi-logo.png"
-              alt={`${BUSINESS_NAME} logo`}
-              width={96}
-              height={96}
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Narendar%20Home%20Tuitions%20Patanchervu-EFkrXw5NS3B0I7xfANxroimniNX7sp.png"
+              alt={`${BUSINESS_NAME} Patancheruvu logo with a tutor and student`}
+              width={1536}
+              height={1024}
               priority
               className="size-full object-contain"
             />
@@ -70,6 +70,7 @@ export function SiteHeader() {
         <div className="ml-auto hidden shrink-0 items-center gap-2 lg:flex">
           <Button
             render={<Link href="/join-tutor" />}
+            nativeButton={false}
             variant="outline"
             size="lg"
             className="h-10 gap-2 rounded-full border-2 px-4 font-semibold"
@@ -79,6 +80,7 @@ export function SiteHeader() {
           </Button>
           <Button
             render={<Link href="/join-parent" />}
+            nativeButton={false}
             size="lg"
             className="h-10 gap-2 rounded-full px-4 font-semibold"
           >
@@ -113,6 +115,7 @@ export function SiteHeader() {
             ))}
             <Button
               render={<Link href="/join-tutor" />}
+            nativeButton={false}
               variant="outline"
               size="lg"
               className="mt-2 h-11 gap-2 rounded-full border-2 font-semibold"
@@ -123,6 +126,7 @@ export function SiteHeader() {
             </Button>
             <Button
               render={<Link href="/join-parent" />}
+            nativeButton={false}
               size="lg"
               className="h-11 gap-2 rounded-full font-semibold"
               onClick={() => setOpen(false)}

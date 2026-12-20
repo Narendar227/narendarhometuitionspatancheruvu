@@ -42,6 +42,7 @@ export function Hero() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button
               render={<Link href="/join-tutor" />}
+          nativeButton={false}
               size="lg"
               className="h-12 gap-2 rounded-full px-7 text-base font-semibold shadow-md shadow-primary/20"
             >
@@ -50,6 +51,7 @@ export function Hero() {
             </Button>
             <Button
               render={<Link href="/join-parent" />}
+          nativeButton={false}
               size="lg"
               variant="outline"
               className="h-12 gap-2 rounded-full border-2 px-7 text-base font-semibold"

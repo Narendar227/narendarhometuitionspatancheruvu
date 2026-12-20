@@ -13,15 +13,6 @@ export function Hero() {
       id="home"
       className="relative overflow-hidden bg-gradient-to-b from-secondary/60 via-background to-background pt-28 lg:pt-36"
     >
-      <div
-        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold/15 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-brand/10 blur-3xl"
-        aria-hidden="true"
-      />
-
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:pb-28">
         <div className="flex flex-col items-start gap-6">
           <ScrollReveal delay={80}>
@@ -46,6 +37,7 @@ export function Hero() {
           <ScrollReveal delay={240} className="flex w-full flex-col gap-3 sm:flex-row sm:items-center">
             <Button
               render={<Link href="/join-parent" />}
+          nativeButton={false}
               className="h-13 gap-2 rounded-full bg-brand px-7 text-base font-semibold text-brand-foreground shadow-lg shadow-brand/20 hover:bg-brand/90"
             >
               <UserPlus className="size-5" />
@@ -53,6 +45,7 @@ export function Hero() {
             </Button>
             <Button
               render={<Link href="/join-tutor" />}
+          nativeButton={false}
               variant="outline"
               className="h-13 gap-2 rounded-full border-brand/25 bg-background px-7 text-base font-semibold text-brand hover:bg-secondary"
             >

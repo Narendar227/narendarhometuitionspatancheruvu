@@ -7,7 +7,7 @@ import { MapSection } from '@/components/site/map-section'
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Get in touch with Narendar Home Tuitions Patancheruvu. Call, WhatsApp or send a message to book a parent enquiry.',
+    'Get in touch with Narendar Home Tuitions Patancheruvu on WhatsApp or send a parent enquiry.'
 }
 
 export default function ContactPage() {
@@ -16,7 +16,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Get in touch with us"
-        description="Reach out and we'll match your child with the perfect tutor. Call, WhatsApp or send us a message."
+        description="Reach out on WhatsApp and we’ll match your child with the right tutor."
         breadcrumbItems={[{ label: 'Contact Us' }]}
       />
       <Contact />

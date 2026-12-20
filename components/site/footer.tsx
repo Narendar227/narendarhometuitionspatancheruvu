@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { MapPin, MessageCircle, Phone } from 'lucide-react'
-import { LOCATION, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from './site-data'
+import { MapPin, MessageCircle } from 'lucide-react'
+import { LOCATION, PHONE_DISPLAY, WHATSAPP_URL } from './site-data'
 
 const QUICK_LINKS = [
   { label: 'Home', href: '/' },
@@ -36,15 +36,15 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col gap-4">
-            <span className="inline-flex w-fit rounded-2xl bg-brand-foreground p-2">
+            <Link href="/" className="inline-flex w-fit rounded-xl bg-brand-foreground p-1.5" aria-label="Narendar Home Tuitions home">
               <Image
-                src="/images/narendar-logo.png"
-                alt="Narendar Home Tuitions"
-                width={150}
-                height={150}
-                className="h-14 w-auto"
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Narendar%20Home%20Tuitions%20Patanchervu-EFkrXw5NS3B0I7xfANxroimniNX7sp.png"
+                alt="Narendar Home Tuitions Patancheruvu logo with a tutor and student"
+                width={1536}
+                height={1024}
+                className="h-20 w-32 object-contain"
               />
-            </span>
+            </Link>
             <p className="max-w-xs text-sm leading-relaxed text-brand-foreground/75">
               A Patancheruvu-focused home tuition enquiry service helping families find thoughtful academic support near home.
             </p>
@@ -98,10 +98,7 @@ export function Footer() {
               ))}
             </ul>
             <div className="flex flex-col gap-2">
-              <a href={PHONE_TEL} className="flex items-center gap-2 text-sm font-medium hover:text-gold">
-                <Phone className="size-4 text-gold" />
-                {PHONE_DISPLAY}
-              </a>
+              <p className="text-sm font-medium">WhatsApp number: {PHONE_DISPLAY}</p>
               <a
                 href={WHATSAPP_URL}
                 target="_blank"

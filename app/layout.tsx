@@ -1,6 +1,6 @@
+import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Plus_Jakarta_Sans, Fraunces } from 'next/font/google'
 import './globals.css'
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -15,117 +15,33 @@ const fraunces = Fraunces({
   display: 'swap',
 })
 
-const siteUrl = 'https://narendarhometuitions.com'
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
   title: {
-    default: 'Narendar Home Tuitions Patancheruvu | Home Tutors in Patancheruvu Hyderabad',
-    template: '%s | Narendar Home Tuitions Patancheruvu',
+    default: 'Narendar Home Tuitions | Patancheruvu',
+    template: '%s | Narendar Home Tuitions',
   },
   description:
-    'Narendar Home Tuitions Patancheruvu helps families enquire about one-to-one home tuition in Patancheruvu, Hyderabad for school classes, core subjects and CBSE, ICSE or State Board learning needs.',
-  keywords: [
-    'home tuition Hyderabad',
-    'home tutors Patancheruvu',
-    'home tuition Patancheruvu',
-    'private tutors Hyderabad',
-    'CBSE tuition Hyderabad',
-    'ICSE home tuition Hyderabad',
-    'home tuition near Ayyappa Society',
-    'one on one tutoring Patancheruvu',
-    'Narendar Home Tuitions Patancheruvu',
-    'home tutoring HITEC City',
-    'tutors near Kavuri Hills',
-  ],
-  authors: [{ name: 'Narendar Home Tuitions' }],
-  creator: 'Narendar Home Tuitions',
-  alternates: {
-    canonical: siteUrl,
+    'Personalized one-to-one home tuition for school students in Patancheruvu. Find a suitable tutor and enquire directly on WhatsApp.',
+  icons: {
+    icon: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Narendar%20Home%20Tuitions%20Patanchervu-EFkrXw5NS3B0I7xfANxroimniNX7sp.png',
+    apple: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Narendar%20Home%20Tuitions%20Patanchervu-EFkrXw5NS3B0I7xfANxroimniNX7sp.png',
   },
   openGraph: {
-    type: 'website',
-    locale: 'en_IN',
-    url: siteUrl,
-    siteName: 'Narendar Home Tuitions',
-    title: 'Narendar Home Tuitions Patancheruvu | Home Tutors in Patancheruvu Hyderabad',
+    title: 'Narendar Home Tuitions | Patancheruvu',
     description:
-      'Expert, certified home tutors for all classes, subjects and boards in Patancheruvu, Hyderabad areas. Personalized learning with experienced tutors. Learn Today, Lead Tomorrow.',
+      'Personalized one-to-one home tuition for school students in Patancheruvu. Find a suitable tutor and enquire directly on WhatsApp.',
+    siteName: 'Narendar Home Tuitions',
+    locale: 'en_IN',
+    type: 'website',
     images: [
-      {
-        url: '/images/narendar-logo.png',
-        width: 1200,
-        height: 1200,
-        alt: 'Narendar Home Tuitions logo',
-      },
+      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Narendar%20Home%20Tuitions%20Patanchervu-EFkrXw5NS3B0I7xfANxroimniNX7sp.png',
     ],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Narendar Home Tuitions Patancheruvu | Home Tutors in Patancheruvu Hyderabad',
-    description:
-      'Expert home tutors for all classes, subjects and boards in Patancheruvu, Hyderabad areas.',
-    images: ['/images/narendar-logo.png'],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  generator: 'v0.app',
 }
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#053067',
-  width: 'device-width',
-  initialScale: 1,
-}
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': `${siteUrl}#business`,
-  name: 'Narendar Home Tuitions',
-  image: `${siteUrl}/images/narendar-logo.png`,
-  url: siteUrl,
-  telephone: '+91-6302267422',
-  slogan: 'Learn Today, Lead Tomorrow',
-  description:
-    'Home tuition enquiries for families in Patancheruvu, Hyderabad, including nearby west Hyderabad localities.',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Patancheruvu, Hyderabad',
-    addressLocality: 'Hyderabad',
-    addressRegion: 'Telangana',
-    postalCode: '500001',
-    addressCountry: 'IN',
-  },
-  areaServed: [
-    'Patancheruvu',
-    'Ayyappa Society',
-    'Kavuri Hills',
-    'HITEC City',
-    'Kondapur',
-    'Kothaguda',
-    'Khanamet',
-    'Guttala Begumpet',
-    'Jubilee Hills',
-  ],
-  priceRange: '₹₹',
-  openingHoursSpecification: {
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: [
-      'Monday',
-      'Tuesday',
-      'Wednesday',
-      'Thursday',
-      'Friday',
-      'Saturday',
-      'Sunday',
-    ],
-    opens: '08:00',
-    closes: '21:00',
-  },
+  themeColor: '#082b66',
 }
 
 export default function RootLayout({
@@ -134,12 +50,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${fraunces.variable} bg-background`}>
-      <body className="font-sans antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+    <html lang="en-IN" className="bg-background">
+      <body className={`${plusJakarta.variable} ${fraunces.variable} font-sans antialiased`}>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
